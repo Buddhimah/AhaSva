@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AhaSva — Google Drive backups to your own Azure storage</title>
+  <meta name="description" content="Schedule one-way backups from personal Google Drive to private Azure Blob Storage. Set up the Azure job, verify stored files and restore from the AhaSva CLI.">
+  <meta name="theme-color" content="#0B1220">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AhaSva — Your data. Your cloud. Your control.">
+  <meta property="og:description" content="Automate personal Google Drive backups in your own Azure subscription.">
+  <meta property="og:image" content="./assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AhaSva — Google Drive backups to your own Azure storage">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="./assets/share.png">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./script.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.79-.25.79-.56v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.78 2.71 1.27 3.37.98a2.46 2.46 0 0 1 .74-1.55c-2.57-.29-5.28-1.28-5.28-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.52-1.48.11-3.08 0 0 .98-.31 3.2 1.19a11.05 11.05 0 0 1 5.83 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.08a4.49 4.49 0 0 1 1.19 3.12c0 4.46-2.72 5.43-5.3 5.72.42.36.79 1.07.79 2.16v3.17c0 .31.2.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5v-.5a2 2 0 0 0-2-2h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2H5"/>
+    </symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="./favicon.svg" width="38" height="38" alt="">AhaSva</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#getting-started">Getting Started</a>
+        <a href="#documentation">Documentation</a>
+      </nav>
+      <a class="button repo" href="https://github.com/Buddhimah/AhaSva">
+        <svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="small" aria-hidden="true"><use href="#external"/></svg>
+      </a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <div class="wrap intro">
+        <div class="lead">
+          <p class="label">Self-hosted cloud backup</p>
+          <h1>Your data.<br>Your cloud.<br><span>Your control.</span></h1>
+          <p class="summary">Automated Google Drive backups to Azure Blob Storage in your own subscription.</p>
+          <div class="actions">
+            <a class="button primary" href="#getting-started">Get Started <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="button" href="https://github.com/Buddhimah/AhaSva"><svg aria-hidden="true"><use href="#github"/></svg>View on GitHub</a>
+          </div>
+        </div>
+        <div class="visual">
+          <img class="render" src="./assets/cloud.webp" width="1400" height="1120" fetchpriority="high" alt="A glass cloud and upload arrow hovering above three storage layers">
+          <div class="command terminal">
+            <span class="prompt" aria-hidden="true">❯</span>
+            <code>.\bin\Ahasva.exe <b>setup</b> --profile test-a</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="workflow band" id="how-it-works" aria-labelledby="how">
+      <div class="wrap">
+        <h2 id="how">How it works</h2>
+        <ol class="flow">
+          <li>
+            <div class="node">
+              <svg viewBox="0 0 48 44" aria-hidden="true" stroke="none">
+                <path fill="#00ac47" d="M13.5 2 1 24a6 6 0 0 0 0 6l5.5 9 10-17L24 9 19 0h-2a4 4 0 0 0-3.5 2"/>
+                <path fill="#ffba00" d="M17 0h14a4 4 0 0 1 3.5 2L47 24a6 6 0 0 1 0 6l-5.5 9-10-17L21 4a9 9 0 0 0-4-4"/>
+                <path fill="#00832d" d="M13.5 2A4 4 0 0 1 17 0h14a4 4 0 0 1 3.5 2A6 6 0 0 0 30 5l-6 10-6-10a6 6 0 0 0-4.5-3"/>
+                <path fill="#4285f4" d="M1 30q-1-2 3-2h40q4 0 3 2l-5.5 9a6 6 0 0 1-5 3h-25a6 6 0 0 1-5-3Z"/>
+                <path fill="#0066da" d="M1 30q-1-2 3-2h9l-6.5 11Z"/><path fill="#ea4335" d="M47 30q1-2-3-2h-9l6.5 11Z"/>
+              </svg>
+            </div>
+            <h3>Google Drive</h3>
+            <p>Run setup once and grant read-only access to your personal My Drive.</p>
+          </li>
+          <li>
+            <div class="node job">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M21 36H11a9 9 0 0 1-.7-18 14 14 0 0 1 27.1-1.7 10 10 0 0 1 7.6 6.6"/>
+                <circle cx="33" cy="33" r="11"/><path d="M33 27v6l4 2"/>
+              </svg>
+            </div>
+            <h3>Scheduled Azure job</h3>
+            <p>After you approve the deployment, Azure Container Apps runs the backup every Sunday at 02:00 UTC by default.</p>
+          </li>
+          <li>
+            <div class="node">
+              <svg viewBox="0 0 48 48" stroke="none" aria-hidden="true">
+                <path fill="#50b7ff" d="m24 1 21 11.5L24 24 3 12.5Z"/>
+                <path fill="#2186eb" d="M3 12.5 24 24v23L3 35.5Z"/>
+                <path fill="#1162ba" d="M24 24 45 12.5v23L24 47Z"/>
+                <path stroke="#bce8ff" stroke-width="1.7" d="m4 13 20 11 20-11M24 24v22"/>
+                <path stroke="#84d8ff" stroke-width="2.4" d="m9 23 9 5m-9 1 9 5"/>
+              </svg>
+            </div>
+            <h3>Azure Blob Storage</h3>
+            <p>The job streams files into your private container and saves a report for each run. Your laptop can stay off.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap section" id="features" aria-labelledby="features-title">
+      <p class="label">Features</p>
+      <h2 id="features-title">From the first copy to recovery</h2>
+      <div class="features">
+        <div>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+          <h3>Automated provisioning</h3>
+          <p>Review the region, resources, permissions and estimated charges in the CLI. After confirmation, AhaSva provisions the storage, worker identity, private registry and scheduled job.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 2.5 2.5 5-5"/></svg>
+          <h3>Flexible scheduling</h3>
+          <p>Choose daily, weekly or monthly backups at 02:00 UTC, or start a run manually. The worker checks prior versions so it can skip unchanged files.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H4v16h16V10m-9 1 3 3 8-10M8 8H7m1 4H7m1 4H7"/></svg>
+          <h3>File-level verification</h3>
+          <p>Drive IDs keep duplicate names distinct. Each report lists changes, missing items and failures. Full verification reads stored bytes in Azure and checks them against recorded digests.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1.8 7M3 4v6h6m3-3v6l4 2"/></svg>
+          <h3>Restore without Google</h3>
+          <p>Use Azure access to restore a file, folder or complete backup from a retained run. The CLI writes to a new directory, checks file hashes and records original names in <code>mapping.json</code>.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Which Google Drive items are covered?</summary>
+        <p>AhaSva follows the folder tree under personal My Drive. It stores ordinary files and empty folder metadata, and records shortcut targets without following them. It exports Docs, Sheets and Slides as DOCX, XLSX and PPTX. Exports can lose formatting and have a 10 MB limit.</p>
+        <p>Restricted downloads and unsupported exports count as failures. Shared Drives, Gmail, Google Photos, native revision history and sharing permissions are outside the scope. Two inventory checks can detect changes during a run, but cannot guarantee a point-in-time snapshot.</p>
+      </details>
+    </section>
+
+    <section class="band" id="security" aria-labelledby="privacy-title">
+      <div class="wrap section privacy">
+        <img class="render" src="./assets/privacy.webp" alt="" width="1000" height="800" loading="lazy">
+        <div>
+          <p class="label">Security &amp; privacy</p>
+          <h2 id="privacy-title">Who can access your data?</h2>
+          <p><strong>Google access is read-only.</strong> The CLI checks the OAuth scope and refresh access. It stores the Google client credentials and refresh token in an Azure job secret. Anyone with that grant could read your files.</p>
+          <p><strong>Azure limits the worker’s access.</strong> Its managed identity can pull the image and read or write blobs in the backup container. It has no delete role. The HTTPS endpoint requires authentication, with anonymous access and shared keys disabled.</p>
+          <p><strong>Keep local files private.</strong> Protect the Desktop OAuth JSON, Azure CLI login state and saved profile details. Use MFA and limit access to job secrets and administrative roles.</p>
+          <a class="text-link" href="https://github.com/Buddhimah/AhaSva/blob/main/docs/recovery.md#accounts-and-scope">Review the permission boundaries <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section guide" id="getting-started" aria-labelledby="start">
+      <div>
+        <p class="label">Getting started</p>
+        <h2 id="start">Quick start</h2>
+        <p>Build from source on Windows with PowerShell. Use the same profile name throughout. These examples use <code>test-a</code>.</p>
+        <p class="notice"><strong>Live validation is pending.</strong> Keep another backup until you’ve tested a restore. <a href="https://github.com/Buddhimah/AhaSva/blob/main/docs/acceptance.md">See the test record</a>.</p>
+        <a class="text-link" href="https://github.com/Buddhimah/AhaSva/blob/main/docs/acceptance.md#build-from-source">Linux and macOS builds <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Build the CLI and worker</h3>
+          <p>Clone or download the <a href="https://github.com/Buddhimah/AhaSva">repository</a>. Install <a href="https://go.dev/dl/">Go</a> matching <a href="https://github.com/Buddhimah/AhaSva/blob/main/go.mod">go.mod</a> with toolchain downloads enabled and the <a href="https://aka.ms/installazurecli">Azure CLI</a>. Open PowerShell in the repository root and run the build script.</p>
+          <div class="command"><code>./check.ps1</code></div>
+        </li>
+        <li>
+          <h3>Connect Google Drive and Azure</h3>
+          <p>In <a href="https://console.cloud.google.com/">Google Cloud Console</a>, enable the Drive API, configure branding and audience, then create a Desktop app OAuth client. Save the JSON outside the repository. For unattended use, choose Production. External Testing grants expire after seven days.</p>
+          <p>You’ll need an Azure subscription with permission to register providers, create resources, and create and assign custom roles.</p>
+          <div class="command"><code>.\bin\Ahasva.exe setup --profile test-a</code></div>
+          <p>Enter the JSON file path in PowerShell, sign in to both providers and select your subscription and region. Type <code>yes</code> only if you approve the resources, permissions and charges.</p>
+        </li>
+        <li>
+          <h3>Check the first backup</h3>
+          <p>Once Azure returns an execution ID, you can close your laptop. Check the result separately. Look for <code>Succeeded</code> and a matching <code>complete</code> report. Investigate any <code>partial</code> or <code>failed</code> result.</p>
+          <div class="command"><code>.\bin\Ahasva.exe status --profile test-a</code></div>
+        </li>
+        <li>
+          <h3>Verify and test a restore</h3>
+          <p>After the backup finishes, check the stored content. Wait for verification to finish before restoring the last complete backup.</p>
+          <div class="command"><code>.\bin\Ahasva.exe verify --profile test-a --full</code></div>
+          <div class="command"><code>.\bin\Ahasva.exe restore --profile test-a --destination "$HOME\Ahasva-Restore"</code></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="cost">
+      <div class="wrap section costs">
+        <div>
+          <p class="label">Cost &amp; ownership</p>
+          <h2 id="cost">Your Azure bill</h2>
+        </div>
+        <div>
+          <p>You own the resources in your subscription. Azure can charge for storage, retained versions, requests, compute, the private registry and network transfers. Storage and registry costs can continue between runs. Setup shows estimates. Actual rates depend on region and usage.</p>
+          <p>Removing a file from Drive leaves the backup in Azure. AhaSva enables versioning and 90-day soft deletion for blobs and containers. It doesn’t automatically prune old versions. These controls can’t prevent a privileged administrator from changing protections or deleting data.</p>
+          <a class="text-link" href="https://github.com/Buddhimah/AhaSva/blob/main/docs/recovery.md#verification-and-costs">Explore costs and pricing links <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section docs" id="documentation" aria-labelledby="docs-title">
+      <div>
+        <h2 id="docs-title">Documentation</h2>
+        <p>Found a bug or have an idea? Open a GitHub issue with steps to reproduce it. Keep credentials, private filenames and debug logs out of public reports.</p>
+        <p>You can inspect the code on GitHub. The <a href="https://github.com/Buddhimah/AhaSva/blob/main/LICENSE">current license</a> reserves all rights and does not permit public redistribution.</p>
+      </div>
+      <div class="links">
+        <a href="https://github.com/Buddhimah/AhaSva/blob/main/README.md">Setup guide <svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://github.com/Buddhimah/AhaSva/blob/main/docs/recovery.md">CLI commands, security and recovery <svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://github.com/Buddhimah/AhaSva/blob/main/docs/acceptance.md">Build instructions and test results <svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://github.com/Buddhimah/AhaSva/issues">Issues and suggestions <svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://github.com/Buddhimah/AhaSva/pulls">Pull requests <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="./favicon.svg" width="32" height="32" alt="">AhaSva</a>
+      <p>Created by <a href="https://github.com/Buddhimah">Buddhima Udaranga</a></p>
+      <a href="https://github.com/Buddhimah/AhaSva">GitHub</a>
+      <a href="https://github.com/Buddhimah/AhaSva/blob/main/LICENSE">License</a>
+    </div>
+  </footer>
+  <div id="feedback" role="status"></div>
+</body>
+</html>
